@@ -2,8 +2,8 @@
 
 **MedShelf** is a calm, multilingual health companion featuring **Dr. Clara**, built to help families understand symptoms, medicines, and lab reports in **English, Telugu (తెలుగు), and Hindi (हिन्दी)**.
 
-- **Live App:** https://prana-care-1.ai.studio/
-- **Full Documentation PDF:** https://prana-care-1.ai.studio/MediMitra_Complete_Documentation.pdf (also saved at `public/MediMitra_Complete_Documentation.pdf`)
+- **Live App:** https://medshelf-care-00.ai.studio
+- **Full Documentation PDF:** https://medshelf-care-00.ai.studio Medshelf_Complete_Documentation.pdf (also saved at `public/Medshelf_Complete_Documentation.pdf`)
 
 > **Medical Disclaimer:** MedShelf provides educational health and pharmacist guidance only. It does not diagnose medical conditions, prescribe prescription-only medicines, or replace a licensed doctor or emergency services.
 
