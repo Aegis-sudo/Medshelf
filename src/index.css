@@ -1,0 +1,701 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Source Serif 4", "Noto Sans Telugu", "Noto Sans Devanagari", Georgia, serif;
+  --font-sans: "Public Sans", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Base semantic surface palette (Soft Daylight Light Mode — low glare, high legibility) */
+:root {
+  color-scheme: light;
+  --bg-canvas: #EDF1F6;
+  --bg-surface: #F7F9FC;
+  --bg-surface-muted: #E1E7EF;
+  --bg-surface-hover: #E7EDF4;
+  --border-hairline: #C9D3DF;
+  --border-strong: #AAB7C7;
+  --text-primary: #0F1E24;
+  --text-secondary: #2F434C;
+  --text-subtle: #4A606B;
+
+  /* Default accent: Teal */
+  --accent-primary: #0D6266;
+  --accent-hover: #094B4E;
+  --accent-soft: #DCEEEE;
+  --accent-soft-hover: #CAE3E3;
+  --accent-border: #9CC7C9;
+  --accent-ink: #094B4E;
+  --accent-glow: rgba(13, 98, 102, 0.12);
+
+  /* Semantic triage (always paired with icon + text) */
+  --amber-ink: #7F4300;
+  --amber-soft: #F9EDD9;
+  --amber-border: #DFBF8F;
+
+  --urgent-ink: #9E1F16;
+  --urgent-soft: #F9E3E2;
+  --urgent-border: #E5B0AC;
+  --urgent-body: #6E1A13;
+}
+
+/* Dark Mode surface palette */
+.dark {
+  color-scheme: dark;
+  --bg-canvas: #0E1516;
+  --bg-surface: #151F21;
+  --bg-surface-muted: #1D2A2C;
+  --bg-surface-hover: #1B2729;
+  --border-hairline: #27373A;
+  --border-strong: #374B4F;
+  --text-primary: #EAF1F1;
+  --text-secondary: #B1C2C4;
+  --text-subtle: #899FA2;
+
+  /* Default dark accent: Teal */
+  --accent-primary: #299497;
+  --accent-hover: #35AAB0;
+  --accent-soft: #132C2E;
+  --accent-soft-hover: #18383B;
+  --accent-border: #225457;
+  --accent-ink: #72D3D6;
+  --accent-glow: rgba(41, 148, 151, 0.22);
+
+  --amber-ink: #F3B969;
+  --amber-soft: #2A2013;
+  --amber-border: #553D1F;
+
+  --urgent-ink: #F68D84;
+  --urgent-soft: #2B1615;
+  --urgent-border: #592825;
+  --urgent-body: #F3BEB9;
+}
+
+/* Accent Theme: Sapphire */
+[data-accent="sapphire"] {
+  --accent-primary: #1A5794;
+  --accent-hover: #144475;
+  --accent-soft: #DCE8F6;
+  --accent-soft-hover: #CADCED;
+  --accent-border: #9FBFDF;
+  --accent-ink: #144475;
+  --accent-glow: rgba(26, 87, 148, 0.12);
+}
+.dark[data-accent="sapphire"] {
+  --accent-primary: #3B82C4;
+  --accent-hover: #4F94D4;
+  --accent-soft: #142538;
+  --accent-soft-hover: #1B314A;
+  --accent-border: #274C73;
+  --accent-ink: #8CC2F5;
+  --accent-glow: rgba(59, 130, 196, 0.24);
+}
+
+/* Accent Theme: Emerald */
+[data-accent="emerald"] {
+  --accent-primary: #176645;
+  --accent-hover: #114F35;
+  --accent-soft: #DAEDE4;
+  --accent-soft-hover: #C8E2D6;
+  --accent-border: #9CC7B4;
+  --accent-ink: #114F35;
+  --accent-glow: rgba(23, 102, 69, 0.12);
+}
+.dark[data-accent="emerald"] {
+  --accent-primary: #2E9B6E;
+  --accent-hover: #3AB080;
+  --accent-soft: #132C22;
+  --accent-soft-hover: #1A3A2D;
+  --accent-border: #255A44;
+  --accent-ink: #79DBB2;
+  --accent-glow: rgba(46, 155, 110, 0.22);
+}
+
+/* Accent Theme: Plum */
+[data-accent="plum"] {
+  --accent-primary: #633D82;
+  --accent-hover: #4D2E67;
+  --accent-soft: #EAE1F2;
+  --accent-soft-hover: #DCD0E8;
+  --accent-border: #BCA4D1;
+  --accent-ink: #4D2E67;
+  --accent-glow: rgba(99, 61, 130, 0.12);
+}
+.dark[data-accent="plum"] {
+  --accent-primary: #9364B8;
+  --accent-hover: #A577C9;
+  --accent-soft: #251930;
+  --accent-soft-hover: #30213E;
+  --accent-border: #4D3563;
+  --accent-ink: #CBA8E8;
+  --accent-glow: rgba(147, 100, 184, 0.22);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 16px;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Script-aware airiness for Telugu & Devanagari so vowel marks never feel cramped */
+html[data-lang="te"],
+html[data-lang="hi"] {
+  letter-spacing: 0;
+  font-size: 16.5px;
+}
+
+html[data-lang="te"] h1,
+html[data-lang="te"] h2,
+html[data-lang="te"] h3,
+html[data-lang="hi"] h1,
+html[data-lang="hi"] h2,
+html[data-lang="hi"] h3 {
+  letter-spacing: 0 !important;
+  line-height: 1.42;
+}
+
+html[data-lang="te"] p,
+html[data-lang="te"] li,
+html[data-lang="hi"] p,
+html[data-lang="hi"] li {
+  line-height: 1.62;
+}
+
+html[data-lang="te"] button,
+html[data-lang="hi"] button {
+  letter-spacing: 0;
+  line-height: 1.38;
+}
+
+.prana-ambient-glow {
+  background: transparent;
+}
+
+/* Subtle custom scrollbars for chat and drawers */
+.prana-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.prana-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.prana-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+.prana-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-subtle);
+}
+
+.prana-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.prana-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pranaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-prana-in {
+  animation: pranaFadeUp 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pranaSlideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-prana-drawer-right {
+  animation: pranaSlideInRight 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pranaSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-prana-drawer-left {
+  animation: pranaSlideInLeft 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pranaDotWave {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.prana-thinking-dot {
+  animation: pranaDotWave 1.2s ease-in-out infinite;
+}
+
+.prana-thinking-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.prana-thinking-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes claraFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+@keyframes claraHappy {
+  0% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-8px) scale(1.06) rotate(-5deg);
+  }
+  55% {
+    transform: translateY(-5px) scale(1.04) rotate(5deg);
+  }
+  80% {
+    transform: translateY(-2px) scale(1.02) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes claraListen {
+  0%,
+  100% {
+    transform: rotate(-3deg) scale(1.02);
+  }
+  50% {
+    transform: rotate(3deg) scale(1.04);
+  }
+}
+
+@keyframes claraThink {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes claraSpeak {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-3px) scale(1.045);
+  }
+  65% {
+    transform: translateY(-1px) scale(1.02);
+  }
+}
+
+@keyframes claraCare {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1.5deg);
+  }
+}
+
+@keyframes claraUrgent {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes claraRingPulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+}
+
+@keyframes claraWaveListen {
+  0% {
+    opacity: 0;
+    transform: scale(1.32);
+  }
+  30% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes claraWaveSpeak {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
+
+@keyframes claraBadgeSwap {
+  0% {
+    opacity: 0;
+    transform: scale(0.55) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12) rotate(4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes claraMoodShift {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes claraThinkSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes claraThinkMote {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--p-angle, 0deg)) translateX(var(--p-dist, 44px)) scale(0.45);
+  }
+  20% {
+    opacity: var(--p-opacity, 0.9);
+  }
+  55% {
+    opacity: var(--p-opacity, 0.9);
+    transform: translate(-50%, -50%) rotate(calc(var(--p-angle, 0deg) + 52deg)) translateX(calc(var(--p-dist, 44px) + 6px)) translateY(-5px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(calc(var(--p-angle, 0deg) + 108deg)) translateX(calc(var(--p-dist, 44px) + 10px)) translateY(-12px) scale(0.35);
+  }
+}
+
+@keyframes claraListenMote {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--p-angle, 0deg)) translateX(var(--p-outer, 64px)) scale(0.5);
+  }
+  25% {
+    opacity: var(--p-opacity, 0.9);
+    transform: translate(-50%, -50%) rotate(var(--p-angle, 0deg)) translateX(calc(var(--p-outer, 64px) * 0.88)) scale(1.05);
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--p-angle, 0deg)) translateX(var(--p-inner, 34px)) scale(0.35);
+  }
+}
+
+@keyframes claraSpeakMote {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--p-angle, 0deg)) translateX(var(--p-inner, 36px)) scale(0.45);
+  }
+  20% {
+    opacity: var(--p-opacity, 0.95);
+    transform: translate(-50%, -50%) rotate(var(--p-angle, 0deg)) translateX(calc(var(--p-inner, 36px) + 8px)) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(calc(var(--p-angle, 0deg) + var(--p-drift, 6deg))) translateX(var(--p-outer, 72px)) scale(0.25);
+  }
+}
+
+@keyframes claraHappyBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--p-angle, 0deg)) translateX(var(--p-inner, 32px)) scale(0.3);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--p-angle, 0deg)) translateX(calc(var(--p-outer, 64px) * 0.72)) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(var(--p-angle, 0deg)) translateX(var(--p-outer, 64px)) scale(0.2);
+  }
+}
+
+@keyframes claraVoiceBar {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 0.95;
+  }
+}
+
+@keyframes claraAuraBreathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.clara-mood-idle {
+  animation: claraFloat 3.6s ease-in-out infinite;
+}
+
+.clara-mood-happy {
+  animation: claraHappy 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1, claraFloat 3s ease-in-out 0.85s infinite;
+}
+
+.clara-mood-listening {
+  animation: claraListen 2s ease-in-out infinite;
+}
+
+.clara-mood-thinking {
+  animation: claraThink 1.8s ease-in-out infinite;
+}
+
+.clara-mood-speaking {
+  animation: claraSpeak 0.9s ease-in-out infinite;
+}
+
+.clara-mood-caring {
+  animation: claraCare 2.8s ease-in-out infinite;
+}
+
+.clara-mood-urgent {
+  animation: claraUrgent 1.3s ease-in-out infinite;
+}
+
+.clara-ring-pulse {
+  animation: claraRingPulse 1.8s ease-out infinite;
+}
+
+.clara-wave-listen {
+  animation: claraWaveListen 1.85s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.clara-wave-speak {
+  animation: claraWaveSpeak 1.35s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.clara-badge-swap {
+  animation: claraBadgeSwap 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.clara-mood-shift {
+  animation: claraMoodShift 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.clara-think-arc {
+  animation: claraThinkSpin 7.5s linear infinite;
+}
+
+.clara-aura-breathe {
+  animation: claraAuraBreathe 2.1s ease-in-out infinite;
+}
+
+.clara-particle-think {
+  animation: claraThinkMote var(--p-dur, 2.8s) ease-in-out var(--p-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.clara-particle-listen {
+  animation: claraListenMote var(--p-dur, 1.9s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--p-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.clara-particle-speak {
+  animation: claraSpeakMote var(--p-dur, 1.5s) cubic-bezier(0.16, 1, 0.3, 1) var(--p-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.clara-particle-happy {
+  animation: claraHappyBurst var(--p-dur, 0.9s) cubic-bezier(0.16, 1, 0.3, 1) var(--p-delay, 0s) 1 both;
+  will-change: transform, opacity;
+}
+
+.clara-voice-bar {
+  animation: claraVoiceBar var(--b-dur, 0.75s) ease-in-out var(--b-delay, 0s) infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-prana-in,
+  .animate-prana-drawer-right,
+  .animate-prana-drawer-left,
+  .prana-thinking-dot,
+  .clara-mood-idle,
+  .clara-mood-happy,
+  .clara-mood-listening,
+  .clara-mood-thinking,
+  .clara-mood-speaking,
+  .clara-mood-caring,
+  .clara-mood-urgent,
+  .clara-ring-pulse,
+  .clara-wave-listen,
+  .clara-wave-speak,
+  .clara-badge-swap,
+  .clara-mood-shift,
+  .clara-think-arc,
+  .clara-aura-breathe,
+  .clara-particle-think,
+  .clara-particle-listen,
+  .clara-particle-speak,
+  .clara-particle-happy,
+  .clara-voice-bar {
+    animation: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #142426 !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #prana-print-brief,
+  #prana-print-brief * {
+    visibility: visible !important;
+  }
+
+  .prana-no-print {
+    display: none !important;
+  }
+
+  .prana-print-overlay {
+    position: static !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .prana-print-shell {
+    max-height: none !important;
+    max-width: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  #prana-print-brief {
+    position: static !important;
+    width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+}
+

@@ -1,0 +1,6 @@
+{
+  "name": "MedShelf",
+  "description": "Multilingual AI clinical pharmacist companion in English, Telugu, and Hindi with voice input, spoken replies, safety-checked OTC guidance, and optional health context.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
